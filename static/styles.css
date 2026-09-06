@@ -1223,6 +1223,7 @@ body.is-loading { overflow: hidden; }
 
 .social--linkedin:hover  { background: #0288D1; box-shadow: 0 12px 26px rgba(2,136,209,0.4); }
 .social--facebook:hover  { background: #1877F2; box-shadow: 0 12px 26px rgba(24,119,242,0.4); }
+.social--instagram:hover { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); box-shadow: 0 12px 26px rgba(221,42,123,0.4); }
 .social--whatsapp:hover { background: #2AB540; box-shadow: 0 12px 26px rgba(42,181,64,0.4); }
 .social--email:hover    { background: var(--grad-warm); color: var(--ink); box-shadow: 0 12px 26px rgba(230,134,45,0.4); }
 
@@ -2020,6 +2021,7 @@ form.form--done { display: block; }
 .social-tray__link:hover svg { transform: scale(1.08); }
 .social-tray__link[data-brand="linkedin"]:hover { background: #0288D1; }
 .social-tray__link[data-brand="facebook"]:hover { background: #1877F2; }
+.social-tray__link[data-brand="instagram"]:hover { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); }
 .social-tray__link[data-brand="whatsapp"]:hover { background: #2AB540; }
 .social-tray__link[data-brand="email"]:hover { background: var(--orange); color: var(--ink); }
 .social-tray__label {
