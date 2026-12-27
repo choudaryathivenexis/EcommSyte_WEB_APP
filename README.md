@@ -81,7 +81,7 @@ byte-for-byte identical to its source file.
 | Clean URL | Legacy URL | Serves |
 |-----------|-----------|--------|
 | `/` | `/index.html` | `index.html` |
-| `/about` · `/services` · `/testimonials` · `/blog` · `/careers` · `/contact` | `…​.html` | the matching page |
+| `/about` · `/programmers-fleet` · `/services` · `/testimonials` · `/blog` · `/careers` · `/contact` | `…​.html` | the matching page |
 | `/blog-2026-growth-playbook` (all 7 posts) | `…​.html` | the article |
 | `/styles.css` · `/script.js` · `/favicon.svg` · `/assets/<path>` | — | static assets at the site root |
 | `/healthz` | — | JSON health check |
@@ -100,6 +100,7 @@ forms continue to post to Formspree client-side, unchanged. Deploy to any Python
 | Home | [index.html](index.html) | Hero, services preview, process, results, case studies, testimonials, team, CTA |
 | Services | [services.html](services.html) | 8 service detail sections + 3 pricing plans (Ignite / Accelerate / Dominate) |
 | About | [about.html](about.html) | Company story, stats, team, journey timeline |
+| Programmers Fleet | [programmers-fleet.html](programmers-fleet.html) | Collaboration page: who does what, the two people, web and app services |
 | Testimonials | [testimonials.html](testimonials.html) | Client reviews + results |
 | Blog | [blog.html](blog.html) | Article grid + newsletter signup |
 | Careers | [careers.html](careers.html) | Culture, 6 open roles, hiring process |

@@ -133,3 +133,9 @@ def test_structured_data_is_valid_json(client, url):
     assert blocks, f"{url} has no structured data"
     for raw in blocks:
         assert json.loads(raw)["@type"]
+
+
+@pytest.mark.parametrize("url", [r for r in PAGES if r != "/admin"] + ["/" + s for s in BLOG_POSTS])
+def test_footer_links_to_programmers_fleet(client, url):
+    footer = client.get(url).get_data(as_text=True).split('<footer class="footer">')[1]
+    assert footer.count('<a href="/programmers-fleet">Programmers Fleet</a>') == 1

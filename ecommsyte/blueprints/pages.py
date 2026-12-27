@@ -15,6 +15,7 @@ bp = Blueprint("pages", __name__)
 PAGES: dict[str, str] = {
     "/": "index.html",
     "/about": "about.html",
+    "/programmers-fleet": "programmers-fleet.html",
     "/services": "services.html",
     "/testimonials": "testimonials.html",
     "/blog": "blog.html",
