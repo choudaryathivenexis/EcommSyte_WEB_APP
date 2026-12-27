@@ -61,7 +61,7 @@ modular **Flask** app. Tagline: *"Strategy-Driven Amazon Growth."*
 
 ```
 WEB/
-├── templates/          All page HTML (rendered by Flask). index / services / about /
+├── templates/          All page HTML (rendered by Flask). index / services / about / programmers-fleet /
 │   │                   testimonials / blog / blog-*.html (7 posts) / careers / contact +
 │   │                   404.html. Byte-identical to what's served.
 ├── static/             Served at the URL root (static_url_path="")
@@ -108,10 +108,10 @@ Every page loads exactly two shared assets: `static/styles.css` and `static/scri
   can consolidate them onto the clean URLs.
 - **Structured data:** Organization + WebSite (home), ItemList of 8 Services
   (services), AboutPage, ContactPage + FAQPage, Blog + post list, BlogPosting per
-  article, and BreadcrumbList on all 15 interior pages. Written by
+  article, and BreadcrumbList on all 16 interior pages. Written by
   `scratchpad/seo_schema.py`. Review/AggregateRating and JobPosting are
   deliberately omitted — self-serving or incomplete markup risks a manual action.
-- `pytest` covers all of the above (75 tests).
+- `pytest` covers all of the above (96 tests).
 
 ## 3. Architecture & conventions
 
@@ -123,7 +123,7 @@ Every page loads exactly two shared assets: `static/styles.css` and `static/scri
   a link, use the clean route (`href="/about"`), never `about.html`.
 - **The `<header class="nav">` and `<footer class="footer">` markup is duplicated in
   every HTML file.** There is no include/template system.
-  ⚠️ **A change to nav or footer must be repeated across all 7 pages.**
+  ⚠️ **A change to nav or footer must be repeated across every page that has them (all but 404 and admin).**
 - The active nav link uses `class="nav__link is-active"` + `aria-current="page"` per page.
 
 ### CSS ([styles.css](styles.css))
@@ -210,6 +210,10 @@ all motion respects `prefers-reduced-motion` and disables on touch (`hover: none
   results/counters → **brand-logo marquee (`.logos`, 20 real client logos from
   `assets/brands/`)** → case studies → testimonials preview →
   team → **blog/insights section (`#insights`)** → CTA band → footer.
+- **programmers-fleet.html** (client-supplied, nav/footer copied from about.html): page hero →
+  who does what (`.vm-grid`) → the two people (`.pf-people`, initials until the photos arrive;
+  see the `PHOTO` comments) → services (`.pf-services`) → CTA band → footer. Its few `.pf-*`
+  rules sit in a `<style>` block in the page.
 - **Blog/insights section (`#insights`, redesigned, namespaced `.blogx-*`)**: lead+index
   hierarchy, NOT equal cards. Header = headline left + "All articles →" + article count,
   closed by a hairline. Grid is asymmetric: **7/5 at ≥1280, 6/6 at 1024–1279, stacked <1024**
